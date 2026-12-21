@@ -48,7 +48,7 @@ type PageMeta = {
   id: string
   name: string
   blurb: string
-  page: { path: string; title: string; description: string }
+  page: { path: string; title: string; description: string; ogImage?: string; ogImageAlt?: string }
   liveUrl?: string
   codeUrl?: string
   downloadUrl?: string
@@ -110,6 +110,16 @@ function projectHead(html: string, p: PageMeta) {
       `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
     ],
   ]
+  if (p.page.ogImage) {
+    const img = SITE + p.page.ogImage
+    const alt = esc(p.page.ogImageAlt ?? p.page.title)
+    swaps.push(
+      [/(property="og:image" content=")[^"]*/, `$1${img}`],
+      [/(name="twitter:image" content=")[^"]*/, `$1${img}`],
+      [/(property="og:image:alt"\s+content=")[^"]*/, `$1${alt}`],
+      [/(name="twitter:image:alt"\s+content=")[^"]*/, `$1${alt}`],
+    )
+  }
   for (const [re, to] of swaps) {
     if (!re.test(html)) throw new Error(`prerender: ${re} not found in index.html`)
     html = html.replace(re, to)

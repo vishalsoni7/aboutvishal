@@ -19,6 +19,87 @@
   border-right: 0;
 }
 
+/* A full-width row under the title block */
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px var(--pad-x);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+/* A chip, light on the dark sheet so the dark paw emoji stays visible; square like the rest */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--panel-solid);
+    color: var(--ink);
+  }
+}
+
+/* A quiet loop every 4 s: the paw takes a small step, then the heart beats twice. */
+.paw,
+.heart {
+  display: inline-block;
+}
+
+.paw {
+  animation: paw-step 4s ease-in-out infinite;
+}
+
+.heart {
+  margin-left: -2px;
+  animation: heart-beat 4s ease-in-out infinite;
+}
+
+@keyframes paw-step {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  25%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  31% {
+    transform: scale(1.18);
+  }
+  37% {
+    transform: scale(1.04);
+  }
+  41% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw,
+  .heart {
+    animation: none;
+  }
+}
+
 /* Below 900px: 2 × 2 title block */
 @media (max-width: 899px) {
   .footer {
@@ -36,5 +117,9 @@
 
   .cell:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
+  }
+
+  .note {
+    padding: 14px var(--pad-x);
   }
 }

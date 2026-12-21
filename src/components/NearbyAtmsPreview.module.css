@@ -21,6 +21,65 @@
   background-size: 16px 16px;
 }
 
+/* Lit dots. With a mouse over the panel, a soft circle of brighter dots follows the
+   cursor (--mx, --my, set in NearbyAtmsPreview.tsx). While locating or loading, a band of
+   light sweeps the grid instead, so the wait shows even without a cursor. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* above the veil's dimming, below its card (z-index 2) */
+  pointer-events: none;
+  background-image: radial-gradient(var(--cyan) 1.2px, transparent 1.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(
+    circle 140px at var(--mx, -999px) var(--my, -999px),
+    #000,
+    transparent
+  );
+  mask-image: radial-gradient(
+    circle 140px at var(--mx, -999px) var(--my, -999px),
+    #000,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.panel[data-cursor]::before {
+  opacity: 0.9;
+}
+
+.panel[data-busy]::before {
+  -webkit-mask-image: linear-gradient(115deg, transparent 40%, #000 50%, transparent 60%);
+  mask-image: linear-gradient(115deg, transparent 40%, #000 50%, transparent 60%);
+  -webkit-mask-size: 300% 300%;
+  mask-size: 300% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0.85;
+  animation: dot-sweep 2.2s ease-in-out infinite;
+}
+
+@keyframes dot-sweep {
+  from {
+    -webkit-mask-position: 100% 100%;
+    mask-position: 100% 100%;
+  }
+  to {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+  }
+}
+
+/* Reduced motion: no sweep; the cursor glow stays, since it only moves when you do */
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-busy]::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Two "roads" crossing the sheet, as in the design */
 .roadH,
 .roadV {
@@ -58,6 +117,8 @@
 }
 
 .card {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;

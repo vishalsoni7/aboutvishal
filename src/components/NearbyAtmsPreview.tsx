@@ -6,7 +6,7 @@
  *
  * Coordinates are passed straight to findNearbyAtms and never kept in state, logged or stored.
  */
-import { useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { atmDemo as copy, ATM_APP_URL, pilotPins } from '../data/projects'
 import { findNearbyAtms, type AtmSource, type AtmStatus, type NearbyAtm } from '../lib/atmSources'
 import {
@@ -108,6 +108,26 @@ export default function NearbyAtmsPreview() {
   // Ignore lookups that finish after the visitor pressed START OVER or retried.
   const request = useRef(0)
 
+  // Cursor glow on the dot grid: set the position as CSS variables (no re-render),
+  // at most once a frame. Mouse only; touch has no hover.
+  const glowFrame = useRef(0)
+  const moveGlow = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const el = e.currentTarget
+    const { clientX, clientY } = e
+    cancelAnimationFrame(glowFrame.current)
+    glowFrame.current = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${clientX - r.left}px`)
+      el.style.setProperty('--my', `${clientY - r.top}px`)
+      el.dataset.cursor = ''
+    })
+  }
+  const hideGlow = (e: PointerEvent<HTMLDivElement>) => {
+    cancelAnimationFrame(glowFrame.current)
+    delete e.currentTarget.dataset.cursor
+  }
+
   const go = (next: Phase) => {
     setSelected(0)
     setPhase(next)
@@ -160,7 +180,12 @@ export default function NearbyAtmsPreview() {
   return (
     <div className={styles.demo}>
       <div className={styles.stage}>
-        <div className={styles.panel}>
+        <div
+          className={styles.panel}
+          data-busy={phase.kind === 'locating' || phase.kind === 'loading' ? '' : undefined}
+          onPointerMove={moveGlow}
+          onPointerLeave={hideGlow}
+        >
           <div className={styles.roadH} aria-hidden="true" />
           <div className={styles.roadV} aria-hidden="true" />
 

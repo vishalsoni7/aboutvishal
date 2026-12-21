@@ -15,7 +15,7 @@ export interface NavLink {
 export const header = {
   brand: 'VS / PORTFOLIO',
   brandShort: 'VS',
-  sheet: 'SHEET 01 OF 01 · REV 2026.09',
+  sheet: 'SHEET 01 OF 01 · REV 2026.12',
   nav: [
     { label: '01 BACKPEEK', href: '/#backpeek' },
     { label: '02 ATM', href: '/#atm' },
@@ -37,7 +37,7 @@ export const hero = {
     '2.5 years of production React + TypeScript. Peek inside an iPhone backup with the Mac app below, find working ATMs near you, then clear a release queue.',
   spec: [
     { label: 'EXPERIENCE', value: '2.5 YRS' },
-    { label: 'PRODUCTS', value: '06' },
+    { label: 'PRODUCTS', value: '07' },
     { label: 'REPOS', value: '27' },
   ],
   resume: {
@@ -129,6 +129,9 @@ export const contact = {
 }
 
 export const footer = ['DRAWN BY: V. SONI', 'LOCATION: RAJASTHAN, IN', 'SCALE: 1:1', '© 2026']
+
+// A last line under the footer's title block. The paw and heart move a little (Footer.module.css).
+export const footerNote = { text: 'Be kind to animals', paw: '🐾', heart: '♥️' }
 
 // Redline mode (Redlines.tsx): header toggle and the legend shown while it's on.
 export const redlines = {

@@ -1,5 +1,6 @@
 import AtmSection from './components/AtmSection'
 import BackPeekSection from './components/BackPeekSection'
+import CaseStudy from './components/CaseStudy'
 import Contact from './components/Contact'
 import Crosshair from './components/Crosshair'
 import DeploySection from './components/DeploySection'
@@ -25,6 +26,7 @@ export default function ProjectPage({ id }: { id: Flagship['id'] }) {
         ) : (
           <DeploySection project={project} standalone />
         )}
+        {project.caseStudy && <CaseStudy id={project.id} study={project.caseStudy} />}
         <Contact />
       </main>
       <Footer />

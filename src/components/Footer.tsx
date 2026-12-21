@@ -1,4 +1,4 @@
-import { footer } from '../data/profile'
+import { footer, footerNote } from '../data/profile'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -9,6 +9,13 @@ export default function Footer() {
           {cell}
         </span>
       ))}
+      <p className={styles.note}>
+        <span className={styles.chip}>
+          {footerNote.text}
+          <span className={styles.paw}>{footerNote.paw}</span>
+          <span className={styles.heart}>{footerNote.heart}</span>
+        </span>
+      </p>
     </footer>
   )
 }

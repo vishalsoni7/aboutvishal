@@ -1,0 +1,218 @@
+.study {
+  border-top: 1px solid var(--line);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 48px var(--pad-x);
+  border-bottom: 1px solid var(--line);
+}
+
+.head {
+  grid-column: span 3;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.num {
+  color: var(--cyan);
+}
+
+.body {
+  grid-column: 4 / span 9;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.body p {
+  margin: 0;
+}
+
+.prose {
+  display: grid;
+  gap: 16px;
+  max-width: 72ch;
+  color: var(--ink);
+}
+
+/* How it works: numbered boxes joined by arrows, like a flow on a drawing */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 18px;
+  right: -20px;
+  color: var(--cyan);
+  font-size: 14px;
+}
+
+.stepNum {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.stepTitle {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+/* Decisions and hard parts */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  background: var(--panel-solid);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.shot figcaption {
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 12px !important;
+  font-size: 12px;
+  color: var(--orange);
+}
+
+.facts {
+  display: grid;
+  margin: 0;
+  max-width: 640px;
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.next {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+}
+
+.next span {
+  color: var(--cyan);
+}
+
+@media (max-width: 1199px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .step:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    right: auto;
+    bottom: -24px;
+    left: 20px;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    padding: 40px var(--pad-x);
+  }
+
+  .head,
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fact {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+}
