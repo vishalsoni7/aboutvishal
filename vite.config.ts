@@ -51,6 +51,7 @@ type PageMeta = {
   page: { path: string; title: string; description: string }
   liveUrl?: string
   codeUrl?: string
+  downloadUrl?: string
 }
 
 const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -81,8 +82,14 @@ function projectHead(html: string, p: PageMeta) {
         '@id': `${url}#app`,
         name: p.name,
         description: p.blurb,
-        applicationCategory: p.id === 'atm' ? 'UtilitiesApplication' : 'DeveloperApplication',
-        operatingSystem: 'Web',
+        applicationCategory:
+          p.id === 'atm'
+            ? 'UtilitiesApplication'
+            : p.id === 'backpeek'
+              ? 'MultimediaApplication'
+              : 'DeveloperApplication',
+        operatingSystem: p.id === 'backpeek' ? 'macOS' : 'Web',
+        ...(p.downloadUrl ? { downloadUrl: p.downloadUrl, isAccessibleForFree: true } : {}),
         author: { '@id': `${SITE}/#person` },
         ...(p.liveUrl?.startsWith('http') ? { url: p.liveUrl } : {}),
         ...(p.codeUrl ? { sameAs: p.codeUrl } : {}),
@@ -147,7 +154,11 @@ const prerender: Plugin = {
 }
 
 // Dev: serve the project pages too (no prerender; main.tsx renders from data-project).
-const PROJECT_ROUTES: Record<string, string> = { 'atm-status': 'atm', 'deploy-tracker': 'deploy' }
+const PROJECT_ROUTES: Record<string, string> = {
+  'atm-status': 'atm',
+  'deploy-tracker': 'deploy',
+  backpeek: 'backpeek',
+}
 const projectPagesDev: Plugin = {
   name: 'project-pages-dev',
   configureServer(server) {

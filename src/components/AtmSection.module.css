@@ -10,6 +10,11 @@
   grid-column: span 4;
 }
 
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
