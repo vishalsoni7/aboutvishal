@@ -28,7 +28,8 @@ export interface Flagship {
   note?: string
   caseStudy?: CaseStudy
   // Its own page at /projects/<slug>/ (see projects/<slug>/index.html for the head tags)
-  page: { path: string; title: string; description: string }
+  // ogImage: a link-preview picture of its own (1200 × 630, in public/og/); else the site's
+  page: { path: string; title: string; description: string; ogImage?: string; ogImageAlt?: string }
 }
 
 export const flagships: Flagship[] = [
@@ -53,6 +54,8 @@ export const flagships: Flagship[] = [
       title: 'BackPeek — browse photos inside iPhone backups on a Mac | Vishal Soni',
       description:
         'BackPeek is a free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, built by Vishal Soni.',
+      ogImage: '/og/backpeek.png',
+      ogImageAlt: 'BackPeek, a free Mac app for browsing the photos inside iPhone backups',
     },
     caseStudy: {
       problem: [
@@ -304,7 +307,7 @@ export interface Part {
 
 export const parts: Part[] = [
   {
-    code: 'P-03',
+    code: 'P-04',
     name: 'CV Builder',
     description:
       'Build résumés in a validated form with a live preview, save them to your account and download them as PDF.',
@@ -312,7 +315,7 @@ export const parts: Part[] = [
     codeUrl: `${GH}/cv-builder-FE`,
   },
   {
-    code: 'P-04',
+    code: 'P-05',
     name: 'GharBanao',
     description: 'Vendors, purchases, bill photos and payments for a house build, with reports.',
     stack: 'React · Recharts · Express · MongoDB',
@@ -320,14 +323,14 @@ export const parts: Part[] = [
     liveUrl: 'https://gharbanao-chi.vercel.app',
   },
   {
-    code: 'P-05',
+    code: 'P-06',
     name: 'Chatbot Flow Builder',
     description: 'Drag-and-drop chatbot flows with node settings, validation and autosave.',
     stack: 'React · TypeScript · React Flow',
     codeUrl: `${GH}/bitespeed-flow`,
   },
   {
-    code: 'P-06',
+    code: 'P-07',
     name: 'Text Highlighter',
     description: 'Save highlights from any page and manage them from the popup.',
     stack: 'React · TypeScript · Chrome APIs',
