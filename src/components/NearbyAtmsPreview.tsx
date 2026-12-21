@@ -160,7 +160,10 @@ export default function NearbyAtmsPreview() {
   return (
     <div className={styles.demo}>
       <div className={styles.stage}>
-        <div className={styles.panel}>
+        <div
+          className={styles.panel}
+          data-busy={phase.kind === 'locating' || phase.kind === 'loading' ? '' : undefined}
+        >
           <div className={styles.roadH} aria-hidden="true" />
           <div className={styles.roadV} aria-hidden="true" />
 

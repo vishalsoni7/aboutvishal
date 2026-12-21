@@ -21,6 +21,47 @@
   background-size: 16px 16px;
 }
 
+/* A soft band of light that sweeps across the dot grid, lighting the dots it passes.
+   Slow and faint while idle; quicker and brighter while locating or loading (data-busy). */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--cyan) 1.2px, transparent 1.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 40%, #000 50%, transparent 60%);
+  mask-image: linear-gradient(115deg, transparent 40%, #000 50%, transparent 60%);
+  -webkit-mask-size: 300% 300%;
+  mask-size: 300% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0.35;
+  animation: dot-sweep 7s ease-in-out infinite;
+}
+
+.panel[data-busy]::before {
+  opacity: 0.85;
+  animation-duration: 2.2s;
+}
+
+@keyframes dot-sweep {
+  from {
+    -webkit-mask-position: 100% 100%;
+    mask-position: 100% 100%;
+  }
+  to {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel::before {
+    display: none;
+  }
+}
+
 /* Two "roads" crossing the sheet, as in the design */
 .roadH,
 .roadV {

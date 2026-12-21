@@ -226,6 +226,23 @@ export const flagships: Flagship[] = [
           text: 'Supabase pauses free projects after 7 days without requests, so a scheduled GitHub Action makes one small read every 3 days.',
         },
       ],
+      gallery: [
+        {
+          src: '/images/atm/nearby.webp',
+          width: 449,
+          height: 868,
+          alt: 'ATM Status on a phone: a map of Bhilwara above a list of nearby ATMs, each with its status',
+          caption: 'Nearby ATMs around Bhilwara, with each one’s status',
+        },
+        {
+          src: '/images/atm/detail.webp',
+          width: 449,
+          height: 868,
+          alt: 'ATM Status detail page for a Bank of Baroda ATM showing its status, directions, a report button and recent reports',
+          caption: 'One ATM: its status, recent reports and a two-tap report button',
+        },
+      ],
+      galleryNote: 'Screenshots of the live app, December 2026',
       facts: [
         { label: 'STATUS', value: 'Live · piloting in Bhilwara' },
         { label: 'COVERAGE', value: 'ATM locations across India, from OpenStreetMap' },
