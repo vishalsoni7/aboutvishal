@@ -2,6 +2,18 @@
 const GH = 'https://github.com/vishalsoni7'
 export const ATM_APP_URL = import.meta.env.VITE_ATM_APP_URL || '[ATM STATUS LIVE URL]'
 
+// The longer write-up shown only on a project's own page, under its section.
+export interface CaseStudy {
+  problem: string[]
+  steps: { title: string; text: string }[]
+  decisions: { title: string; text: string }[]
+  challenges: { title: string; text: string }[]
+  gallery: { src: string; width: number; height: number; alt: string; caption: string }[]
+  galleryNote?: string
+  facts: { label: string; value: string }[]
+  next: string[]
+}
+
 export interface Flagship {
   id: 'atm' | 'deploy' | 'backpeek'
   fig: string
@@ -13,6 +25,7 @@ export interface Flagship {
   liveUrl?: string
   downloadUrl?: string
   note?: string
+  caseStudy?: CaseStudy
   // Its own page at /projects/<slug>/ (see projects/<slug>/index.html for the head tags)
   page: { path: string; title: string; description: string }
 }
@@ -39,6 +52,101 @@ export const flagships: Flagship[] = [
       title: 'BackPeek — browse photos inside iPhone backups on a Mac | Vishal Soni',
       description:
         'BackPeek is a free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, built by Vishal Soni.',
+    },
+    caseStudy: {
+      problem: [
+        'A Mac keeps each iPhone backup as tens of thousands of files with scrambled names, and often encrypts them. Apple offers no way to look at the photos inside without restoring a whole phone.',
+        'BackPeek started when I needed photos from an old 55 GB backup of my own. It became a free app so anyone can get theirs back.',
+      ],
+      steps: [
+        {
+          title: 'Find',
+          text: 'Lists the backups Finder made on this Mac, with the device, date and size.',
+        },
+        {
+          title: 'Unlock',
+          text: 'Asks for the password of an encrypted backup once. Nothing is uploaded or saved.',
+        },
+        {
+          title: 'Index',
+          text: "Reads the backup's file list and the iPhone's own Photos library, so dates, albums and Live Photos match the phone.",
+        },
+        {
+          title: 'Browse',
+          text: 'A Photos-style grid with Years, Months, All Photos and a full-screen viewer.',
+        },
+        {
+          title: 'Share',
+          text: 'Share, copy, drag out or export, without ever changing the backup.',
+        },
+      ],
+      decisions: [
+        {
+          title: 'Read-only, always',
+          text: 'The backup is never written to. Deleting from it could break the restore it exists for, so BackPeek exports instead.',
+        },
+        {
+          title: 'A Mac app, not a website',
+          text: 'Backups are huge and private. An app reads them where they are, offline, so no photo ever leaves the Mac.',
+        },
+        {
+          title: 'Draw only what is on screen',
+          text: 'The grid is virtualized: only the visible rows exist, so 50,000 photos scroll as smoothly as 50.',
+        },
+        {
+          title: 'Feel like Photos',
+          text: 'Years and Months, a filmstrip, trackpad swipes and the macOS Share menu, so there is nothing new to learn.',
+        },
+      ],
+      challenges: [
+        {
+          title: 'A swipe that feels native',
+          text: 'My first swipe was worked out by hand from trackpad events, and it stuttered. Now the photos sit side by side and macOS scrolls and snaps them itself, with its own momentum.',
+        },
+        {
+          title: 'Thumbnails for tens of thousands of photos',
+          text: 'It reuses the small previews iOS already keeps, makes the rest newest-first as you scroll, and caches them for next time.',
+        },
+        {
+          title: 'Shipping for free',
+          text: 'Apple charges $99 a year to sign apps. BackPeek ships unsigned builds for Apple Silicon and Intel from GitHub Actions, with clear steps for the first-launch warning.',
+        },
+      ],
+      gallery: [
+        {
+          src: '/images/backpeek/home.webp',
+          width: 1600,
+          height: 1000,
+          alt: 'BackPeek home screen listing two iPhone backups, one marked encrypted',
+          caption: 'Pick any backup on the Mac, even encrypted ones',
+        },
+        {
+          src: '/images/backpeek/viewer.webp',
+          width: 1600,
+          height: 1000,
+          alt: 'BackPeek viewer showing one photo with a filmstrip below and a panel of camera details',
+          caption: 'Swipe through photos; see the camera, lens and place',
+        },
+        {
+          src: '/images/backpeek/select.webp',
+          width: 1600,
+          height: 1000,
+          alt: 'BackPeek grid with several photos selected and Share, Copy and Export buttons',
+          caption: 'Select photos to share, copy, drag out or export',
+        },
+      ],
+      galleryNote: 'Screenshots use sample photos',
+      facts: [
+        { label: 'RELEASE', value: 'v0.1.0 · December 2026' },
+        { label: 'RUNS ON', value: 'macOS 11+ · Apple Silicon and Intel' },
+        { label: 'LICENSE', value: 'MIT · free and open source' },
+        { label: 'PRIVACY', value: 'Offline · read-only · nothing uploaded' },
+      ],
+      next: [
+        'A map of where photos were taken',
+        'Remember the backup password in the macOS Keychain (optional)',
+        'A Windows version',
+      ],
     },
   },
   {
@@ -237,4 +345,15 @@ export const backpeekShot = {
     { x: 88.8, y: 3.2, text: 'Export, share, copy or drag photos out' },
   ],
   caption: 'Runs offline on your Mac · screenshot uses sample photos',
+}
+
+// Headings of the case study on a project page (CaseStudy component).
+export const caseStudyCopy = {
+  problem: 'THE PROBLEM',
+  steps: 'HOW IT WORKS',
+  decisions: 'KEY DECISIONS',
+  challenges: 'WHAT WAS HARD',
+  gallery: 'MORE VIEWS',
+  facts: 'STATUS',
+  next: 'NEXT',
 }
