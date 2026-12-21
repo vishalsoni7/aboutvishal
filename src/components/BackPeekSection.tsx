@@ -2,9 +2,11 @@ import { projectCta, type Flagship } from '../data/projects'
 import { externalProps } from '../lib/links'
 import BackPeekShot from './BackPeekShot'
 import ProjectText from './ProjectText'
+import layout from './DeploySection.module.css'
 import styles from './AtmSection.module.css'
 
-// Same layout as the ATM section (text left, drawing right), with a download button first.
+// Drawing left, text right (the Deploy layout), so the three flagships alternate sides.
+// Buttons and note use the ATM section's styles; the download button comes first.
 export default function BackPeekSection({
   project,
   standalone = false,
@@ -15,10 +17,13 @@ export default function BackPeekSection({
   return (
     <section
       id={project.id}
-      className={`${styles.section} ${standalone ? styles.standalone : ''}`}
+      className={`${layout.section} ${standalone ? layout.standalone : ''}`}
       aria-labelledby={`${project.id}-title`}
     >
-      <div className={styles.text}>
+      <div className={layout.visual} data-redline="BackPeekShot">
+        <BackPeekShot />
+      </div>
+      <div className={layout.text}>
         <ProjectText project={project} accent="green" heading={standalone ? 'h1' : 'h2'}>
           {project.note && <p className={styles.note}>{project.note}</p>}
           <div className={styles.actions}>
@@ -47,9 +52,6 @@ export default function BackPeekSection({
             )}
           </div>
         </ProjectText>
-      </div>
-      <div className={styles.visual} data-redline="BackPeekShot">
-        <BackPeekShot />
       </div>
     </section>
   )

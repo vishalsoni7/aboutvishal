@@ -19,8 +19,31 @@ export interface Flagship {
 
 export const flagships: Flagship[] = [
   {
+    id: 'backpeek',
+    fig: 'FIG. 01 — MAC APP · OPEN SOURCE · 2026',
+    name: 'BackPeek',
+    blurb:
+      'Opens the iPhone backups on your Mac, even encrypted ones, and shows the photos and videos inside like the Photos app does. Free, offline and read-only.',
+    points: [
+      'Photos-style library: Years, Months, albums, favorites and photos from other apps',
+      'Smooth scrolling through 50,000+ photos with a virtualized grid',
+      'Works fully offline and never uploads or changes the backup',
+    ],
+    stack: ['React', 'TypeScript', 'macOS'],
+    codeUrl: `${GH}/backpeek`,
+    downloadUrl: `${GH}/backpeek/releases/latest`,
+    note: 'FREE · v0.1.0 · APPLE SILICON + INTEL',
+
+    page: {
+      path: '/projects/backpeek/',
+      title: 'BackPeek — browse photos inside iPhone backups on a Mac | Vishal Soni',
+      description:
+        'BackPeek is a free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, built by Vishal Soni.',
+    },
+  },
+  {
     id: 'atm',
-    fig: 'FIG. 01 — LIVE PILOT · BHILWARA · 2026',
+    fig: 'FIG. 02 — LIVE PILOT · BHILWARA · 2026',
     name: 'ATM Status',
     blurb:
       'Tells people whether a nearby ATM is working before they walk there. Anyone can report a status in two taps, no signup, and the map updates for everyone.',
@@ -42,7 +65,7 @@ export const flagships: Flagship[] = [
   },
   {
     id: 'deploy',
-    fig: 'FIG. 02 — DEV TOOLING · 2026',
+    fig: 'FIG. 03 — DEV TOOLING · 2026',
     name: 'Deploy Tracker',
     // Stack from the deploy-tracker README: Python stdlib, git, GitHub (gh CLI / Actions) and Jira.
     blurb:
@@ -60,29 +83,6 @@ export const flagships: Flagship[] = [
       title: 'Deploy Tracker — merged but not in production | Vishal Soni',
       description:
         'Deploy Tracker shows which merged branches have not reached production yet, for teams that release by cherry-picking. Try the demo, built by Vishal Soni.',
-    },
-  },
-  {
-    id: 'backpeek',
-    fig: 'FIG. 03 — MAC APP · OPEN SOURCE · 2026',
-    name: 'BackPeek',
-    blurb:
-      'Opens the iPhone backups on your Mac, even encrypted ones, and shows the photos and videos inside like the Photos app does. Free, offline and read-only.',
-    points: [
-      'Photos-style library: Years, Months, albums, favorites and photos from other apps',
-      'Smooth scrolling through 50,000+ photos with a virtualized grid',
-      'Works fully offline and never uploads or changes the backup',
-    ],
-    stack: ['React', 'TypeScript', 'macOS'],
-    codeUrl: `${GH}/backpeek`,
-    downloadUrl: `${GH}/backpeek/releases/latest`,
-    note: 'FREE · v0.1.0 · APPLE SILICON + INTEL',
-
-    page: {
-      path: '/projects/backpeek/',
-      title: 'BackPeek — browse photos inside iPhone backups on a Mac | Vishal Soni',
-      description:
-        'BackPeek is a free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, built by Vishal Soni.',
     },
   },
 ]
@@ -219,7 +219,7 @@ export const deployDemo = {
 
 // Copy for the annotated BackPeek screenshot (BackPeekShot). x/y are % of the image.
 export const backpeekShot = {
-  header: 'FIG. 03-A · LIBRARY VIEW',
+  header: 'FIG. 01-A · LIBRARY VIEW',
   sample: 'SAMPLE PHOTOS',
   src: '/images/backpeek/library.webp',
   width: 1600,

@@ -17,9 +17,9 @@ export const header = {
   brandShort: 'VS',
   sheet: 'SHEET 01 OF 01 · REV 2026.09',
   nav: [
-    { label: '01 ATM', href: '/#atm' },
-    { label: '02 DEPLOY', href: '/#deploy' },
-    { label: '03 BACKPEEK', href: '/#backpeek' },
+    { label: '01 BACKPEEK', href: '/#backpeek' },
+    { label: '02 ATM', href: '/#atm' },
+    { label: '03 DEPLOY', href: '/#deploy' },
     { label: 'CONTACT', href: '/#contact' },
     { label: 'GITHUB ↗', href: GITHUB_URL, external: true, mobile: true },
   ] satisfies NavLink[],
@@ -34,7 +34,7 @@ export const hero = {
     [{ text: 'interfaces.' }],
   ],
   intro:
-    '2.5 years of production React + TypeScript. Find working ATMs near you, clear a release queue, then peek inside an iPhone backup with the Mac app below.',
+    '2.5 years of production React + TypeScript. Peek inside an iPhone backup with the Mac app below, find working ATMs near you, then clear a release queue.',
   spec: [
     { label: 'EXPERIENCE', value: '2.5 YRS' },
     { label: 'PRODUCTS', value: '06' },
