@@ -130,8 +130,8 @@ export const contact = {
 
 export const footer = ['DRAWN BY: V. SONI', 'LOCATION: RAJASTHAN, IN', 'SCALE: 1:1', '© 2026']
 
-// A last line under the footer's title block.
-export const footerNote = 'Be kind to animals 🐾♥️'
+// A last line under the footer's title block. The paw and heart move a little (Footer.module.css).
+export const footerNote = { text: 'Be kind to animals', paw: '🐾', heart: '♥️' }
 
 // Redline mode (Redlines.tsx): header toggle and the legend shown while it's on.
 export const redlines = {

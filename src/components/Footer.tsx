@@ -9,7 +9,10 @@ export default function Footer() {
           {cell}
         </span>
       ))}
-      <p className={styles.note}>{footerNote}</p>
+      <p className={styles.note}>
+        {footerNote.text} <span className={styles.paw}>{footerNote.paw}</span>
+        <span className={styles.heart}>{footerNote.heart}</span>
+      </p>
     </footer>
   )
 }
