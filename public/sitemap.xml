@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vishalsoni.netlify.app/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://vishalsoni.netlify.app/projects/atm-status/</loc>
@@ -11,5 +11,9 @@
   <url>
     <loc>https://vishalsoni.netlify.app/projects/deploy-tracker/</loc>
     <lastmod>2026-10-11</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsoni.netlify.app/projects/backpeek/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

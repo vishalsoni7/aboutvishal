@@ -1,5 +1,6 @@
 import About from './components/About'
 import AtmSection from './components/AtmSection'
+import BackPeekSection from './components/BackPeekSection'
 import Contact from './components/Contact'
 import Crosshair from './components/Crosshair'
 import DeploySection from './components/DeploySection'
@@ -18,6 +19,8 @@ export default function App() {
         {flagships.map((project) =>
           project.id === 'atm' ? (
             <AtmSection key={project.id} project={project} />
+          ) : project.id === 'backpeek' ? (
+            <BackPeekSection key={project.id} project={project} />
           ) : (
             <DeploySection key={project.id} project={project} />
           ),

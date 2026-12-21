@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Flagship } from '../data/projects'
 import styles from './ProjectText.module.css'
 
-// Text column shared by the two flagship sections: label, title, blurb, bullets, stack chips.
+// Text column shared by the flagship sections: label, title, blurb, bullets, stack chips.
 // The title is an h2 on the home page and the page's h1 on the project's own page.
 export default function ProjectText({
   project,
@@ -11,7 +11,7 @@ export default function ProjectText({
   children,
 }: {
   project: Flagship
-  accent?: 'cyan' | 'orange'
+  accent?: 'cyan' | 'orange' | 'green'
   heading?: 'h1' | 'h2'
   children?: ReactNode
 }) {

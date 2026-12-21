@@ -19,6 +19,7 @@ export const header = {
   nav: [
     { label: '01 ATM', href: '/#atm' },
     { label: '02 DEPLOY', href: '/#deploy' },
+    { label: '03 BACKPEEK', href: '/#backpeek' },
     { label: 'CONTACT', href: '/#contact' },
     { label: 'GITHUB ↗', href: GITHUB_URL, external: true, mobile: true },
   ] satisfies NavLink[],
@@ -33,7 +34,7 @@ export const hero = {
     [{ text: 'interfaces.' }],
   ],
   intro:
-    '2.5 years of production React + TypeScript. The two builds below are live demos — find working ATMs near you, then clear a release queue.',
+    '2.5 years of production React + TypeScript. Find working ATMs near you, clear a release queue, then peek inside an iPhone backup with the Mac app below.',
   spec: [
     { label: 'EXPERIENCE', value: '2.5 YRS' },
     { label: 'PRODUCTS', value: '06' },

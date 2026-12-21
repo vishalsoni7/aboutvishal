@@ -1,4 +1,5 @@
 import AtmSection from './components/AtmSection'
+import BackPeekSection from './components/BackPeekSection'
 import Contact from './components/Contact'
 import Crosshair from './components/Crosshair'
 import DeploySection from './components/DeploySection'
@@ -19,6 +20,8 @@ export default function ProjectPage({ id }: { id: Flagship['id'] }) {
         </a>
         {id === 'atm' ? (
           <AtmSection project={project} standalone />
+        ) : id === 'backpeek' ? (
+          <BackPeekSection project={project} standalone />
         ) : (
           <DeploySection project={project} standalone />
         )}
