@@ -41,7 +41,7 @@
 /* How it works: numbered boxes joined by arrows, like a flow on a drawing */
 .flow {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;

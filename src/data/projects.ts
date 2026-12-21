@@ -5,13 +5,14 @@ export const ATM_APP_URL = import.meta.env.VITE_ATM_APP_URL || '[ATM STATUS LIVE
 // The longer write-up shown only on a project's own page, under its section.
 export interface CaseStudy {
   problem: string[]
-  steps: { title: string; text: string }[]
-  decisions: { title: string; text: string }[]
-  challenges: { title: string; text: string }[]
-  gallery: { src: string; width: number; height: number; alt: string; caption: string }[]
+  // Every other part is optional: a page shows only the parts that are written.
+  steps?: { title: string; text: string }[]
+  decisions?: { title: string; text: string }[]
+  challenges?: { title: string; text: string }[]
+  gallery?: { src: string; width: number; height: number; alt: string; caption: string }[]
   galleryNote?: string
-  facts: { label: string; value: string }[]
-  next: string[]
+  facts?: { label: string; value: string }[]
+  next?: string[]
 }
 
 export interface Flagship {
@@ -170,6 +171,65 @@ export const flagships: Flagship[] = [
       description:
         'ATM Status tells people whether a nearby ATM is working before they walk there. Try the live demo, built by Vishal Soni with React, TypeScript and Supabase.',
     },
+    caseStudy: {
+      problem: [
+        'I kept struggling to withdraw cash: I would walk to an ATM, find it was not working, and have to go looking for another. There was no quick way to know which ones worked before leaving home.',
+        'ATM Status lets people tell each other. Anyone standing at an ATM can report whether it works, and the map shows it to everyone nearby.',
+      ],
+      steps: [
+        {
+          title: 'Locate',
+          text: 'Finds the ATMs near you on a map, or near any place you search for.',
+        },
+        {
+          title: 'Check',
+          text: 'Each ATM shows Working, Not working or Unknown, from recent reports.',
+        },
+        { title: 'Report', text: 'At the ATM, report its status in two taps, with no sign-up.' },
+        {
+          title: 'Update',
+          text: 'The map updates for everyone. A report counts for 10 hours, then the ATM goes back to Unknown.',
+        },
+      ],
+      decisions: [
+        {
+          title: 'No sign-up',
+          text: 'Reporting has to take seconds while you stand at the ATM. An account would mean fewer reports.',
+        },
+        {
+          title: 'Trust rules in the database',
+          text: 'One report per phone per ATM every 10 minutes, only from within about 150 m, and IP addresses kept only as one-way hashes.',
+        },
+        {
+          title: 'Start from OpenStreetMap',
+          text: 'ATM locations across India are loaded from OpenStreetMap. People can add missing ones, which stay Unconfirmed until someone else confirms them.',
+        },
+        {
+          title: 'Free to run',
+          text: 'Supabase, MapTiler and Vercel free tiers, with an automatic OpenStreetMap backup if the map service fails.',
+        },
+      ],
+      challenges: [
+        {
+          title: 'Old and fake reports',
+          text: 'Statuses expire after 10 hours. Two people saying an ATM is not there hide it, or mark an OpenStreetMap ATM as possibly removed until someone reports it working.',
+        },
+        {
+          title: 'Fast nearby search',
+          text: 'Nearby ATMs are found inside the database with PostGIS, through functions the app calls. The app never reads tables directly.',
+        },
+        {
+          title: 'Keeping a free database awake',
+          text: 'Supabase pauses free projects after 7 days without requests, so a scheduled GitHub Action makes one small read every 3 days.',
+        },
+      ],
+      facts: [
+        { label: 'STATUS', value: 'Live · piloting in Bhilwara' },
+        { label: 'COVERAGE', value: 'ATM locations across India, from OpenStreetMap' },
+        { label: 'COST', value: 'Free · no sign-up' },
+        { label: 'CODE', value: 'Open source on GitHub' },
+      ],
+    },
   },
   {
     id: 'deploy',
@@ -191,6 +251,44 @@ export const flagships: Flagship[] = [
       title: 'Deploy Tracker — merged but not in production | Vishal Soni',
       description:
         'Deploy Tracker shows which merged branches have not reached production yet, for teams that release by cherry-picking. Try the demo, built by Vishal Soni.',
+    },
+    caseStudy: {
+      problem: [
+        'At work, features merge into a staging branch, but production only gets the commits we cherry-pick into it. Features went missing from deployments, commits were lost track of, some features shipped only partly, and releases kept slipping.',
+        'Deploy Tracker joins GitHub and Jira in one view: everything merged to staging, and what has actually reached production.',
+      ],
+      steps: [
+        {
+          title: 'Collect',
+          text: 'Reads the branches and commits merged into staging, from GitHub.',
+        },
+        {
+          title: 'Compare',
+          text: 'Checks which of them have reached production and which have not.',
+        },
+        {
+          title: 'Link',
+          text: 'Matches each branch to its Jira ticket, so you see the feature, not just the commit.',
+        },
+        {
+          title: 'Release',
+          text: 'Lists what is still pending, so release day is a checklist, not guesswork.',
+        },
+      ],
+      decisions: [
+        {
+          title: 'Use the tools the team already has',
+          text: 'It reads GitHub and Jira, so nobody has to change how they work or update another tool.',
+        },
+        {
+          title: 'Small and scriptable',
+          text: 'Plain Python with git and the GitHub command line, so it runs anywhere, including in GitHub Actions.',
+        },
+      ],
+      facts: [
+        { label: 'CODE', value: 'Private repo · demo on request' },
+        { label: 'WORKS WITH', value: 'GitHub · Jira' },
+      ],
     },
   },
 ]
