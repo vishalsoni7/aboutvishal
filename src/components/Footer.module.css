@@ -30,6 +30,25 @@
   font-size: 13px;
 }
 
+/* A chip, light on the dark sheet so the dark paw emoji stays visible; square like the rest */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--panel-solid);
+    color: var(--ink);
+  }
+}
+
 /* A quiet loop every 4 s: the paw takes a small step, then the heart beats twice. */
 .paw,
 .heart {
@@ -41,7 +60,7 @@
 }
 
 .heart {
-  margin-left: 2px;
+  margin-left: -2px;
   animation: heart-beat 4s ease-in-out infinite;
 }
 

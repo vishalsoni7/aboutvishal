@@ -10,8 +10,11 @@ export default function Footer() {
         </span>
       ))}
       <p className={styles.note}>
-        {footerNote.text} <span className={styles.paw}>{footerNote.paw}</span>
-        <span className={styles.heart}>{footerNote.heart}</span>
+        <span className={styles.chip}>
+          {footerNote.text}
+          <span className={styles.paw}>{footerNote.paw}</span>
+          <span className={styles.heart}>{footerNote.heart}</span>
+        </span>
       </p>
     </footer>
   )
