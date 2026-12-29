@@ -173,6 +173,8 @@ export const flagships: Flagship[] = [
       title: 'ATM Status — find a working ATM near you | Vishal Soni',
       description:
         'ATM Status tells people whether a nearby ATM is working before they walk there. Try the live demo, built by Vishal Soni with React, TypeScript and Supabase.',
+      ogImage: '/og/atm-status.png',
+      ogImageAlt: 'ATM Status, a map that shows whether nearby ATMs are working',
     },
     caseStudy: {
       problem: [
@@ -271,6 +273,9 @@ export const flagships: Flagship[] = [
       title: 'Deploy Tracker — merged but not in production | Vishal Soni',
       description:
         'Deploy Tracker shows which merged branches have not reached production yet, for teams that release by cherry-picking. Try the demo, built by Vishal Soni.',
+      ogImage: '/og/deploy-tracker.png',
+      ogImageAlt:
+        'Deploy Tracker, a board of merged branches and which ones still need cherry-picking to production',
     },
     caseStudy: {
       problem: [
