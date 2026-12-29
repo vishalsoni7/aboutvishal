@@ -3,6 +3,7 @@ import { GITHUB_URL } from './projects'
 import { skills } from './skills'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/vishal-soni07'
+export const X_URL = 'https://x.com/Vishsoni7'
 export const EMAIL = 'vishsoni043@gmail.com'
 
 export interface NavLink {
@@ -34,11 +35,11 @@ export const hero = {
     [{ text: 'interfaces.' }],
   ],
   intro:
-    '2.5 years of production React + TypeScript. Peek inside an iPhone backup with the Mac app below, find working ATMs near you, then clear a release queue.',
+    '3 years of production React + TypeScript. Peek inside an iPhone backup with the Mac app below, find working ATMs near you, then clear a release queue.',
   spec: [
-    { label: 'EXPERIENCE', value: '2.5 YRS' },
+    { label: 'EXPERIENCE', value: '3 YRS' },
     { label: 'PRODUCTS', value: '07' },
-    { label: 'REPOS', value: '27' },
+    { label: 'REPOS', value: '61' },
   ],
   resume: {
     label: 'VIEW RÉSUMÉ ↗',
@@ -76,7 +77,7 @@ const experience: Company[] = [
     location: 'Bengaluru, Karnataka · Remote',
     roles: [
       {
-        title: 'Frontend Developer',
+        title: 'Software Engineer',
         type: 'Full-time',
         dates: 'JAN 2025 — PRESENT',
         current: true,
@@ -125,6 +126,7 @@ export const contact = {
   links: [
     { label: 'LINKEDIN ↗', href: LINKEDIN_URL },
     { label: 'GITHUB ↗', href: GITHUB_URL },
+    { label: 'X ↗', href: X_URL },
   ],
 }
 
