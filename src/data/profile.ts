@@ -3,6 +3,7 @@ import { GITHUB_URL } from './projects'
 import { skills } from './skills'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/vishal-soni07'
+export const X_URL = 'https://x.com/Vishsoni7'
 export const EMAIL = 'vishsoni043@gmail.com'
 
 export interface NavLink {
@@ -125,6 +126,7 @@ export const contact = {
   links: [
     { label: 'LINKEDIN ↗', href: LINKEDIN_URL },
     { label: 'GITHUB ↗', href: GITHUB_URL },
+    { label: 'X ↗', href: X_URL },
   ],
 }
 
