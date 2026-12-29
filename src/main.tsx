@@ -7,6 +7,7 @@ import App from './App'
 import ProjectPage from './ProjectPage'
 import type { Flagship } from './data/projects'
 import { startAnimatedFavicon } from './lib/animatedFavicon'
+import { keepScroll } from './lib/keepScroll'
 
 const root = document.getElementById('root')!
 // Project pages (projects/<slug>/index.html) mark their root with data-project.
@@ -17,4 +18,5 @@ const app = <StrictMode>{project ? <ProjectPage id={project} /> : <App />}</Stri
 if (root.hasChildNodes()) hydrateRoot(root, app)
 else createRoot(root).render(app)
 
+keepScroll()
 startAnimatedFavicon()
