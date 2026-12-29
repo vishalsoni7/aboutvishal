@@ -1,8 +1,35 @@
+import { useEffect, useState } from 'react'
 import { contact } from '../data/profile'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { externalProps } from '../lib/links'
 import styles from './Contact.module.css'
 
+const HOP_MS = 4000
+const buttons = [contact.email, ...contact.links.map((link) => ({ ...link, ariaLabel: undefined }))]
+
 export default function Contact() {
+  // One button is filled at a time. The fill starts on the email button (so the prerendered page
+  // matches), then hops to a random other one. Pointing at or focusing a button fills that one.
+  const [filled, setFilled] = useState(0)
+  const [held, setHeld] = useState(false)
+  const reducedMotion = usePrefersReducedMotion()
+
+  useEffect(() => {
+    if (reducedMotion || held) return
+    const id = window.setInterval(() => {
+      setFilled(
+        (now) => (now + 1 + Math.floor(Math.random() * (buttons.length - 1))) % buttons.length,
+      )
+    }, HOP_MS)
+    return () => window.clearInterval(id)
+  }, [reducedMotion, held])
+
+  const hold = (i: number) => {
+    setHeld(true)
+    if (!reducedMotion) setFilled(i)
+  }
+  const release = () => setHeld(false)
+
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <p className="label label-accent">{contact.label}</p>
@@ -13,23 +40,19 @@ export default function Contact() {
           </span>
         ))}
       </h2>
-      <div className={styles.actions}>
-        <a
-          href={contact.email.href}
-          className={`btn btn-primary ${styles.btn}`}
-          aria-label={contact.email.ariaLabel}
-          title={contact.email.ariaLabel}
-        >
-          {contact.email.label}
-        </a>
-        {contact.links.map((link) => (
+      <div className={styles.actions} onMouseLeave={release} onBlur={release}>
+        {buttons.map((button, i) => (
           <a
-            key={link.href}
-            href={link.href}
-            className={`btn btn-ghost ${styles.btn}`}
-            {...externalProps(link.href)}
+            key={button.href}
+            href={button.href}
+            className={`btn ${i === filled ? 'btn-primary' : 'btn-ghost'} ${styles.btn}`}
+            aria-label={button.ariaLabel}
+            title={button.ariaLabel}
+            onMouseEnter={() => hold(i)}
+            onFocus={() => hold(i)}
+            {...externalProps(button.href)}
           >
-            {link.label}
+            {button.label}
           </a>
         ))}
       </div>

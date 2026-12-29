@@ -25,6 +25,11 @@
 .btn {
   min-height: 52px;
   padding: 0 24px;
+  /* The fill hops between buttons (Contact.tsx), so it fades rather than snaps. */
+  transition:
+    background-color 0.8s ease,
+    border-color 0.8s ease,
+    color 0.8s ease;
 }
 
 @media (max-width: 1199px) {
