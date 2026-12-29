@@ -38,7 +38,7 @@ export const hero = {
   spec: [
     { label: 'EXPERIENCE', value: '3 YRS' },
     { label: 'PRODUCTS', value: '07' },
-    { label: 'REPOS', value: '27' },
+    { label: 'REPOS', value: '61' },
   ],
   resume: {
     label: 'VIEW RÉSUMÉ ↗',

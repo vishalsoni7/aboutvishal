@@ -15,7 +15,7 @@ All of this belongs in `src/data/*.ts`, not hard-coded in components. Anything i
 - Label: `[ SPEC ] FRONTEND DEVELOPER · JAIPUR, IN · OPEN TO REMOTE`
 - H1: `Vishal Soni / engineers useful / interfaces.` (line breaks as shown; "engineers" in cyan)
 - Intro: `3 years of production React + TypeScript. The two builds below are live demos — find working ATMs near you, then clear a release queue.`
-- Spec table: EXPERIENCE 3 YRS · PRODUCTS 06 · REPOS 27 · button "DOWNLOAD RÉSUMÉ ↗" → `/resume.pdf` **[ADD PDF]**
+- Spec table: EXPERIENCE 3 YRS · PRODUCTS 06 · REPOS 61 · button "DOWNLOAD RÉSUMÉ ↗" → `/resume.pdf` **[ADD PDF]**
 
 ## ATM Status (`#atm`)
 - Label: `FIG. 01 — LIVE PILOT · BHILWARA · 2026`
