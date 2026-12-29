@@ -94,6 +94,15 @@ function projectHead(html: string, p: PageMeta) {
         ...(p.liveUrl?.startsWith('http') ? { url: p.liveUrl } : {}),
         ...(p.codeUrl ? { sameAs: p.codeUrl } : {}),
       },
+      // The nodes the two above refer to; full versions are on the home page (index.html).
+      { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Vishal Soni' },
+      {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: 'Vishal Soni',
+        url: `${SITE}/`,
+        jobTitle: 'Software Engineer',
+      },
     ],
   }
   const swaps: Array<[RegExp, string]> = [

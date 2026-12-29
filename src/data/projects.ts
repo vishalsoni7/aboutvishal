@@ -53,7 +53,7 @@ export const flagships: Flagship[] = [
       path: '/projects/backpeek/',
       title: 'BackPeek — browse photos inside iPhone backups on a Mac | Vishal Soni',
       description:
-        'BackPeek is a free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, built by Vishal Soni.',
+        'A free, open-source Mac app that shows the photos and videos inside your iPhone backups, even encrypted ones. Offline and read-only, by Vishal Soni.',
       ogImage: '/og/backpeek.png',
       ogImageAlt: 'BackPeek, a free Mac app for browsing the photos inside iPhone backups',
     },
