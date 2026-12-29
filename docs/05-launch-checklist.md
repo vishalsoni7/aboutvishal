@@ -3,7 +3,7 @@
 ## Content
 - [ ] Email, LinkedIn, résumé PDF (`public/resume.pdf`), Afton start year and ATM Status live URL filled in
 - [ ] Deploy Tracker blurb, bullets and stack checked against the real project
-- [ ] Hero numbers (2.5 yrs, 06 products, 27 repos) still accurate
+- [ ] Hero numbers (3 yrs, 06 products, 27 repos) still accurate
 - [ ] No Afton Tickets code or projects shown anywhere
 
 ## SEO and sharing
